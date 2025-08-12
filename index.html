@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Five Levels of AI for Professionals — Interactive SVG</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --ink:#111111;
+    --muted:#555555;
+    --brand:#1a73e8;
+    --accent:#0b8043;
+    --panel:#f6f7f9;
+    --active:#e8f0fe;
+    --ring:#1a73e8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e1116;
+      --ink:#f5f7fa;
+      --muted:#aab2bd;
+      --brand:#8ab4f8;
+      --accent:#8de1b3;
+      --panel:#151a21;
+      --active:#0f2547;
+      --ring:#8ab4f8;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.45;
+  }
+  header{
+    padding:20px 18px 8px 18px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  h1{font-size:clamp(22px, 3vw, 34px); margin:0 0 4px 0}
+  .sub{color:var(--muted); font-size:clamp(12px, 1.6vw, 16px)}
+  .wrap{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:18px;
+    padding:10px 18px 22px 18px;
+  }
+  .card{
+    background:var(--panel);
+    border:1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+    border-radius:12px;
+    padding:14px;
+  }
+  svg{width:100%; height:auto; display:block}
+  .legend{display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted);}
+  .pill{width:14px; height:14px; border-radius:999px; display:inline-block}
+  .controls{display:flex; align-items:center; gap:10px}
+  button, .btn{
+    border:1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    background:#fff;
+    color:#111;
+    padding:9px 12px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  @media (prefers-color-scheme: dark){
+    button, .btn{ background:#0f1520; color:#f5f7fa; }
+  }
+  button:focus-visible, .btn:focus-visible{outline:2px solid var(--ring); outline-offset:2px}
+  .panel h2{margin:.2rem 0 .2rem 0}
+  .panel .kicker{color:var(--muted); margin:0 0 8px 0}
+  .panel ul{margin:8px 0 10px 18px}
+  .panel li{margin:4px 0}
+  .panel .example{background:var(--active); border-radius:8px; padding:10px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:13px}
+  .grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+  .prompt h2{margin:0 0 8px 0}
+  .prompt small{color:var(--muted)}
+  .prompt .row{display:grid; grid-template-columns: repeat(6, 1fr); gap:8px; margin-top:10px}
+  .prompt .row label{font-size:12px; color:var(--muted)}
+  .prompt input, .prompt textarea{
+    width:100%; border:1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    background:#fff; color:#111; border-radius:8px; padding:10px; font:inherit;
+  }
+  @media (prefers-color-scheme: dark){
+    .prompt input, .prompt textarea{ background:#0f1520; color:#f5f7fa; }
+  }
+  .prompt textarea{min-height:140px; resize:vertical}
+  .prompt .actions{display:flex; gap:8px; margin-top:10px; flex-wrap:wrap}
+  .sr-only{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+  footer{padding:14px 18px; color:var(--muted); font-size:13px}
+  @media (max-width: 980px){
+    .wrap{grid-template-columns: 1fr}
+  }
+  /* Interactive SVG styles */
+  .level rect{transition: transform .15s ease-out, filter .15s ease-out}
+  .level:focus rect, .level:hover rect{
+    filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--brand) 40%, transparent));
+    transform: translateY(-2px);
+  }
+  .level.active rect{stroke:var(--brand); stroke-width:2.5}
+  .kbd{
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    background:var(--panel); border:1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+    border-bottom-width:2px; padding:2px 6px; border-radius:6px; font-size:12px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>The Five Levels of AI for Professionals</h1>
+      <div class="sub">From quick answers to agents that plan, execute, and improve</div>
+    </div>
+    <div class="controls">
+      <div class="legend"><span class="pill" style="background:#cfe1ff"></span> Intro</div>
+      <div class="legend"><span class="pill" style="background:#a4d4ff"></span> Draft</div>
+      <div class="legend"><span class="pill" style="background:#7cd4c2"></span> Specialist</div>
+      <div class="legend"><span class="pill" style="background:#ffd88a"></span> Workflow</div>
+      <div class="legend"><span class="pill" style="background:#ffb3b8"></span> Agents</div>
+      <button id="downloadSvgBtn" aria-label="Download SVG">Download SVG</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="card" aria-labelledby="ladder-title">
+      <h2 id="ladder-title" class="sr-only">Interactive ladder</h2>
+      <!-- Inline SVG ladder -->
+      <svg id="aiLadder" viewBox="0 0 1200 560" role="img" aria-labelledby="svgTitle svgDesc">
+        <title id="svgTitle">Five Levels of AI</title>
+        <desc id="svgDesc">A horizontal ladder with five clickable steps that reveal details for each level</desc>
+
+        <!-- Background grid lines for subtle structure -->
+        <g stroke="currentColor" opacity="0.06">
+          <line x1="0" y1="100" x2="1200" y2="100"></line>
+          <line x1="0" y1="220" x2="1200" y2="220"></line>
+          <line x1="0" y1="340" x2="1200" y2="340"></line>
+          <line x1="0" y1="460" x2="1200" y2="460"></line>
+        </g>
+
+        <!-- Levels -->
+        <g id="levels">
+          <!-- Level 1 -->
+          <g class="level" role="button" tabindex="0"
+             data-id="1"
+             data-title="Level 1: Ask &amp; Answer"
+             data-kicker="Speed and clarity"
+             data-bullets='["Q&amp;A, explanations, quick sums", "Works only from the prompt you type", "Best for fast checks and plain language"]'
+             data-example="Explain precision vs recall in plain English. Then give me one sentence for a board slide."
+             transform="translate(30,60)">
+             <title>Level 1. Click or press Enter</title>
+             <rect x="0" y="0" rx="16" ry="16" width="210" height="440"
+                   fill="#cfe1ff" stroke="currentColor" stroke-opacity="0.12"/>
+             <text x="20" y="42" font-size="18" font-weight="700">1. Ask &amp; Answer</text>
+             <text x="20" y="72" font-size="13" fill="#333">
+               <tspan x="20" dy="0">Q&amp;A and</tspan>
+               <tspan x="20" dy="16">explanations</tspan>
+             </text>
+          </g>
+
+          <!-- Level 2 -->
+          <g class="level" role="button" tabindex="0"
+             data-id="2"
+             data-title="Level 2: Draft &amp; Improve"
+             data-kicker="Shaping content"
+             data-bullets='["Drafts, rewrites, and outlines", "Learns from examples and tone notes", "Produces checklists and templates"]'
+             data-example="Draft a 150 word update for stakeholders about [project]. Keep it clear, warm, and specific. End with one action."
+             transform="translate(260,40)">
+             <title>Level 2. Click or press Enter</title>
+             <rect x="0" y="0" rx="16" ry="16" width="210" height="480"
+                   fill="#a4d4ff" stroke="currentColor" stroke-opacity="0.12"/>
+             <text x="20" y="42" font-size="18" font-weight="700">2. Draft &amp; Improve</text>
+             <text x="20" y="72" font-size="13" fill="#333">
+               <tspan x="20" dy="0">Drafts and</tspan>
+               <tspan x="20" dy="16">rewrites</tspan>
+             </text>
+          </g>
+
+          <!-- Level 3 -->
+          <g class="level" role="button" tabindex="0"
+             data-id="3"
+             data-title="Level 3: Specialist Assistants"
+             data-kicker="Consistent on spec work"
+             data-bullets='["Tuned to a role or domain", "Uses reference docs or a knowledge base", "Delivers consistent formats with rubrics"]'
+             data-example="You are a grants analyst for a DC nonprofit. Using our rubric and this summary, produce a one page fit assessment with a risk rating."
+             transform="translate(490,20)">
+             <title>Level 3. Click or press Enter</title>
+             <rect x="0" y="0" rx="16" ry="16" width="210" height="520"
+                   fill="#7cd4c2" stroke="currentColor" stroke-opacity="0.12"/>
+             <text x="20" y="42" font-size="18" font-weight="700">3. Specialist</text>
+             <text x="20" y="62" font-size="18" font-weight="700">Assistants</text>
+             <text x="20" y="92" font-size="13" fill="#333">
+               <tspan x="20" dy="0">Role tuned</tspan>
+             </text>
+          </g>
+
+          <!-- Level 4 -->
+          <g class="level" role="button" tabindex="0"
+             data-id="4"
+             data-title="Level 4: Integrated Workflows"
+             data-kicker="Do the work, not just the words"
+             data-bullets='["Connects to email, calendar, docs, and CRM", "Executes multi step tasks through tools", "Sends updates and files where you work"]'
+             data-example="Turn these notes into a client follow up email. Create a calendar invite and a task in CRM. Return a status summary."
+             transform="translate(720,40)">
+             <title>Level 4. Click or press Enter</title>
+             <rect x="0" y="0" rx="16" ry="16" width="210" height="480"
+                   fill="#ffd88a" stroke="currentColor" stroke-opacity="0.12"/>
+             <text x="20" y="42" font-size="18" font-weight="700">4. Integrated</text>
+             <text x="20" y="62" font-size="18" font-weight="700">Workflows</text>
+             <text x="20" y="92" font-size="13" fill="#333">
+               <tspan x="20" dy="0">Tool powered</tspan>
+             </text>
+          </g>
+
+          <!-- Level 5 -->
+          <g class="level" role="button" tabindex="0"
+             data-id="5"
+             data-title="Level 5: Agents &amp; Orchestration"
+             data-kicker="Goal seeking systems"
+             data-bullets='["Plans toward a goal with checkpoints", "Calls tools, monitors progress, adapts", "Escalates with summaries for approval"]'
+             data-example="You are my outreach agent. Goal: book 10 qualified meetings by July 15. Plan the steps, run tasks with tools, and escalate decisions with options."
+             transform="translate(950,60)">
+             <title>Level 5. Click or press Enter</title>
+             <rect x="0" y="0" rx="16" ry="16" width="210" height="440"
+                   fill="#ffb3b8" stroke="currentColor" stroke-opacity="0.12"/>
+             <text x="20" y="42" font-size="18" font-weight="700">5. Agents &amp;</text>
+             <text x="20" y="62" font-size="18" font-weight="700">Orchestration</text>
+             <text x="20" y="92" font-size="13" fill="#333">
+               <tspan x="20" dy="0">Plans to goal</tspan>
+             </text>
+          </g>
+        </g>
+
+        <!-- Number line -->
+        <g font-size="12" fill="currentColor" opacity="0.6">
+          <text x="130" y="525" text-anchor="middle">Level 1</text>
+          <text x="360" y="525" text-anchor="middle">Level 2</text>
+          <text x="590" y="525" text-anchor="middle">Level 3</text>
+          <text x="820" y="525" text-anchor="middle">Level 4</text>
+          <text x="1050" y="525" text-anchor="middle">Level 5</text>
+        </g>
+      </svg>
+    </section>
+
+    <aside class="card panel" aria-live="polite" id="detailPanel">
+      <h2 id="panelTitle">Level 1: Ask &amp; Answer</h2>
+      <div class="kicker" id="panelKicker">Speed and clarity</div>
+      <div class="grid-2">
+        <div>
+          <h3>What it does</h3>
+          <ul id="panelBullets">
+            <li>Q&amp;A, explanations, quick sums</li>
+            <li>Works only from the prompt you type</li>
+            <li>Best for fast checks and plain language</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Example prompt</h3>
+          <div id="panelExample" class="example">Explain precision vs recall in plain English. Then give me one sentence for a board slide.</div>
+          <div class="actions" style="margin-top:8px">
+            <button class="btn" id="copyExampleBtn" aria-label="Copy example">Copy example</button>
+          </div>
+        </div>
+      </div>
+      <p class="kicker">Tip: Click any level or use <span class="kbd">Tab</span> and <span class="kbd">Enter</span> to navigate. The panel updates in place.</p>
+    </aside>
+  </div>
+
+  <section class="card prompt" style="margin:0 18px 20px 18px" aria-labelledby="promptTitle">
+    <h2 id="promptTitle">Test Prompt for Class Members</h2>
+    <small>Use this to learn what each person does and how AI can support them</small>
+
+    <div class="row">
+      <div><label for="job">Job title</label><input id="job" placeholder="Director of Development"></div>
+      <div><label for="org">Organization</label><input id="org" placeholder="HopeWorks DC"></div>
+      <div><label for="industry">Industry</label><input id="industry" placeholder="Nonprofit"></div>
+      <div><label for="goals">Top 3 outcomes</label><input id="goals" placeholder="Increase recurring gifts, build pipeline, retain donors"></div>
+      <div><label for="tasks">Biggest time drains</label><input id="tasks" placeholder="follow ups, meeting notes, prospect research"></div>
+      <div><label for="constraints">Constraints</label><input id="constraints" placeholder="HIPAA, approval needed for outreach"></div>
+    </div>
+    <div class="row" style="grid-template-columns: repeat(6, 1fr); margin-top:8px">
+      <div style="grid-column: 1 / span 3"><label for="tools">Our stack</label><input id="tools" placeholder="Google Workspace, Salesforce, Slack"></div>
+    </div>
+
+    <div class="actions">
+      <button id="genBtn">Generate prompt</button>
+      <button id="copyBtn">Copy prompt</button>
+      <button id="clearBtn" title="Clear all fields">Reset</button>
+    </div>
+    <textarea id="out" aria-label="Generated prompt" placeholder="Your generated prompt will appear here..."></textarea>
+  </section>
+
+  <footer>
+    Built for executive learning. Match the level to the job at hand. Start small, prove value, then scale to workflows and agents with clear guardrails.
+  </footer>
+
+<script>
+// Utility
+const $ = (sel, el=document) => el.querySelector(sel);
+const $$ = (sel, el=document) => [...el.querySelectorAll(sel)];
+function copyText(text){
+  navigator.clipboard.writeText(text).then(()=>{
+    alert("Copied to clipboard");
+  }).catch(()=>{
+    // Fallback
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); alert("Copied to clipboard"); }catch(e){ alert("Copy failed"); }
+    ta.remove();
+  });
+}
+
+// Interactive ladder
+const panel = {
+  title: $("#panelTitle"),
+  kicker: $("#panelKicker"),
+  bullets: $("#panelBullets"),
+  example: $("#panelExample"),
+  copyExampleBtn: $("#copyExampleBtn")
+};
+
+function updatePanelFromNode(node){
+  $$(".level").forEach(n => n.classList.remove("active"));
+  node.classList.add("active");
+  panel.title.textContent = node.dataset.title;
+  panel.kicker.textContent = node.dataset.kicker;
+
+  // Bullets
+  const items = JSON.parse(node.dataset.bullets || "[]");
+  panel.bullets.innerHTML = items.map(t => `<li>${t}</li>`).join("");
+
+  // Example
+  panel.example.textContent = node.dataset.example || "";
+}
+
+const levels = $$(".level");
+levels.forEach(node => {
+  node.addEventListener("click", () => updatePanelFromNode(node));
+  node.addEventListener("keydown", (e) => {
+    if(e.key === "Enter" || e.key === " "){
+      e.preventDefault();
+      updatePanelFromNode(node);
+    }
+  });
+});
+
+// Set default active
+updatePanelFromNode(levels[0]);
+
+panel.copyExampleBtn.addEventListener("click", ()=> copyText(panel.example.textContent));
+
+// Prompt generator
+const GEN_TEMPLATE = (data) => `You are my pragmatic AI copilot. I am a ${data.job || "[job title]"} at ${data.org || "[organization]"} in ${data.industry || "[industry]"}.
+My top 3 outcomes this quarter are ${data.goals || "[goals]"}.
+My biggest time drains are ${data.tasks || "[tasks]"}.
+Constraints: ${data.constraints || "[constraints]"}.
+Our stack: ${data.tools || "[tools]"}.
+Create a plan that includes:
+1) three quick wins with example prompts;
+2) a two week workflow with steps and time estimates;
+3) automations that integrate with ${data.tools || "[tools]"} and setup steps;
+4) risks, data safeguards, and approval points;
+5) five reusable prompts.
+Ask three clarifying questions before proposing automations.`;
+
+$("#genBtn").addEventListener("click", ()=>{
+  const data = {
+    job: $("#job").value.trim(),
+    org: $("#org").value.trim(),
+    industry: $("#industry").value.trim(),
+    goals: $("#goals").value.trim(),
+    tasks: $("#tasks").value.trim(),
+    constraints: $("#constraints").value.trim(),
+    tools: $("#tools").value.trim()
+  };
+  $("#out").value = GEN_TEMPLATE(data);
+});
+$("#copyBtn").addEventListener("click", ()=> copyText($("#out").value || ""));
+$("#clearBtn").addEventListener("click", ()=>{
+  ["job","org","industry","goals","tasks","constraints","tools","out"].forEach(id => { $("#"+id).value = ""; });
+  $("#job").focus();
+});
+
+// Download the inline SVG only
+$("#downloadSvgBtn").addEventListener("click", ()=>{
+  const svg = $("#aiLadder");
+  const clone = svg.cloneNode(true);
+  // Add simple style inside SVG so colors persist
+  const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
+  style.textContent = `.level rect{stroke:#00000020} .level.active rect{stroke:#1a73e8;stroke-width:2.5}`;
+  clone.insertBefore(style, clone.firstChild);
+  const blob = new Blob([new XMLSerializer().serializeToString(clone)], {type:"image/svg+xml"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "AI_Levels_Ladder.svg";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 500);
+});
+</script>
+</body>
+</html>
